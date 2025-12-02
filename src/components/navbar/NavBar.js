@@ -1,6 +1,7 @@
 import React, { Component } from 'react'
 import { Row, Col, Button, Avatar, Dropdown, Menu } from 'antd'
-import { Link, withRouter } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import withRouter from '../routes/withRouter';
 import { connect } from 'react-redux'
 import { logout } from '../../redux/actions/actions'
 import logo from '../../images/logo.png'
@@ -8,30 +9,27 @@ import logo from '../../images/logo.png'
 class NavBar extends Component {
   handleLogout = () => {
     this.props.logout()
-    this.props.history.push('/')
+    this.props.router.navigate('/')
     window.location.reload(true);
   }
 
   render() {
-    const menu = (
-      <Menu>
-        <Menu.Item>
-          <Link to="/friends">
-            ดูรายชื่อเพื่อน
-          </Link>
-        </Menu.Item>
-        <Menu.Item>
-          <Link to="/changepassword">
-            เปลี่ยนรหัสผ่าน
-          </Link>
-        </Menu.Item>
-        <Menu.Item>
-          <Link onClick={() => this.handleLogout()} to='#'>
-            ออกจากระบบ
-          </Link>
-        </Menu.Item>
-      </Menu>
-    );
+    const menu = {
+      items: [
+        {
+          key: '1',
+          label: <Link to="/friends">ดูรายชื่อเพื่อน</Link>,
+        },
+        {
+          key: '2',
+          label: <Link to="/changepassword">เปลี่ยนรหัสผ่าน</Link>,
+        },
+        {
+          key: '3',
+          label: <Link onClick={() => this.handleLogout()} to='#'>ออกจากระบบ</Link>,
+        },
+      ]
+    };
 
     return (
       <Row style={{ height: '100%' }} type="flex" align="middle">
@@ -47,7 +45,7 @@ class NavBar extends Component {
                 src={this.props.user.profilePic}
               />
             </Col>
-            <Dropdown overlay={menu}>
+            <Dropdown menu={menu}>
               <Col span={6} type="flex" align="start">
                 <Link to="/my-profile">
                   <Button type="link">{this.props.user.name}</Button>
