@@ -1,8 +1,9 @@
 import React, { Component } from 'react'
 import * as allRoutes from './index'
 import rolesConfig from '../../config/roles'
-import { Route, withRouter } from 'react-router-dom';
-import { Redirect } from 'react-router-dom'
+import { Route } from 'react-router-dom';
+import { Navigate } from 'react-router-dom'
+import withRouter from './withRouter';
 
 class PrivateRoute extends Component {
   constructor(props) {
@@ -19,21 +20,25 @@ class PrivateRoute extends Component {
         allowedRoutes: rolesConfig[role].routes
       })
     } else {
-      this.props.history.push('/login');
+      this.props.router.navigate('/login');
     }
   }
 
   render() {
     return (
       <>
-        {this.state.allowedRoutes.map(route =>
-          < Route
-            exact path={route.url}
-            component={allRoutes[route.component]}
-            key={route.url}
-          />
-        )}
-        {this.props.role == "guest" ? <Redirect to='/login' /> : null}
+        {this.state.allowedRoutes.map(route => {
+          const Component = allRoutes[route.component];
+          return (
+            <Route
+              exact
+              path={route.url}
+              element={<Component />}
+              key={route.url}
+            />
+          );
+        })}
+        {this.props.role === "guest" ? <Navigate to='/login' /> : null}
       </>
     )
   }
